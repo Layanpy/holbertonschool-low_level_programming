@@ -1,7 +1,7 @@
 .RECIPEPREFIX = >
 CC = gcc
 CFLAGS = -Wall -Werror -Wextra -pedantic -std=gnu89 -g
-PROGS = stack_vars recursion heap_alias buggy
+PROGS = stack_vars recursion heap_alias buggy crash
 
 all: $(PROGS)
 

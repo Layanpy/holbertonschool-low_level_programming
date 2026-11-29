@@ -2,4 +2,6 @@ stack_vars
 recursion
 heap_alias
 buggy
+crash
 *.log
+core*
