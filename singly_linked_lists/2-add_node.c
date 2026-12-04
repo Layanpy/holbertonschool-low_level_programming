@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <string.h>
 #include "lists.h"
 
 /**
@@ -11,23 +12,21 @@
 list_t *add_node(list_t **head, const char *str)
 {
 	list_t *new;
-	unsigned int len = 0, i;
+	unsigned int len = 0;
 
 	if (head == NULL || str == NULL)
 		return (NULL);
-	while (str[len] != '\0')
-		len++;
 	new = malloc(sizeof(list_t));
 	if (new == NULL)
 		return (NULL);
-	new->str = malloc(len + 1);
+	new->str = strdup(str);
 	if (new->str == NULL)
 	{
 		free(new);
 		return (NULL);
 	}
-	for (i = 0; i <= len; i++)
-		new->str[i] = str[i];
+	while (str[len] != '\0')
+		len++;
 	new->len = len;
 	new->next = *head;
 	*head = new;
